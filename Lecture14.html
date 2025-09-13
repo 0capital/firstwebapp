@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in JS</title>
+
+    <style>
+        #dateShower {
+            color: red;
+            width: 50%;
+        }
+
+        #mulTable {
+            width: 50%;
+            height: 200px;
+            font-size: large;
+            font-weight: bolder;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Definition 2</h1>
+    <br>
+    <br>
+    <div class="todayDate">
+        <h2>Output For Question A</h2>
+        <button onclick="todaysDate()">Get Todays Date</button>
+        <input type="text" name="" id="dateShower" disabled>
+    </div>
+
+    <div class="facotrailOutput">
+        <h2>Output for Question B</h2>
+        <button onclick="factorialOutput()">Factorial Of N</button>
+    </div>
+
+    <div class="mulTable">
+
+        <h3>Multiplication Table Will Appear Here</h3>
+        <button onclick="showMultiplicationTable()">Get Multiplication Table</button>
+        <br>
+        <textarea name="" id="mulTable"></textarea>
+    </div>
+
+    <div class="addNumber">
+        <h2>Add 2 Number</h2>
+        <button onclick="add2Number()">Add 2 Number</button>
+    </div>
+
+    <div class="palindromeShow">
+        <h2>Click To Check Palindrome</h2>
+        <button onclick="checkPalindrome()">Check Palindrome</button>
+    </div>
+
+    <div class="fibonnanciOutput">
+        <h2>Click The Button To Show Fibonnanci Series of n</h2>
+        <button onclick="fibonacci()">Show Fib Series</button>
+    </div>
+
+</body>
+
+<script>
+
+    function todaysDate() {
+        let date = new Date();
+        let dateShower = document.getElementById("dateShower");
+
+        dateShower.value = `${date}`;
+
+    }
+
+
+    function fibonacci() {
+
+        let n=parseInt(prompt("Enter n"))
+        if (n === 0){ 
+            return [0]
+        };
+        if (n === 1){
+             return [0, 1]
+        };
+        let series = [0, 1];
+        for (let i = 2; i <= n; i++) {
+            series.push(series[i - 1] + series[i - 2]);
+        }
+        alert(`The fib series is  ${series}`)
+    }
+
+
+
+
+
+
+    function showMultiplicationTable() {
+        let n = parseInt(prompt("Enter n for multiplication table"))
+
+        let output = `${n}*1=${n * 1}\n${n}*2=${n * 2}\n${n}*3=${n * 3}\n${n}*4=${n * 4}\n${n}*5=${n * 5}\n${n}*6=${n * 6}\n${n}*7=${n * 7}\n${n}*8=${n * 8}\n${n}*9=${n * 9}\n${n}*10=${n * 10}\n`
+
+        let mulTable = document.getElementById("mulTable");
+
+        mulTable.value = output
+
+    }
+
+    let add2Number = () => {
+        let no1 = parseFloat(prompt("Enter Number 1"));
+        let no2 = parseFloat(prompt("Enter Number 2"));
+        let conf = confirm("are you sure you want to add these numbers");
+
+        if (conf == true) {
+            alert(`the addition is ${no1 + no2}`)
+        } else {
+            alert("please confirm and then try again")
+        }
+
+    }
+
+    function checkPalindrome() {
+        let noCheck = prompt("Enter a number to check weather it is a palindrome or not");
+        let noReversed = ""
+        for (let i = noCheck.length - 1; i >= 0; i--) {
+            // alert(noCheck[i])
+            noReversed += noCheck[i]
+        }
+        if (noCheck == noReversed) {
+            alert(`The Actual Number is This ${noCheck} and the reversed number is ${noReversed} Number is palindrome`)
+        } else {
+            alert("Number is not a palindrome")
+        }
+    }
+
+
+    
+
+    function factorialOutput() {
+        let n = parseInt(prompt("Enter a number for factorial n input: "))
+        if (n < 0) {
+            return "negative not allowed";
+        }
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+        let result = 1;
+        for (let i = 2; i <= n; i++) {
+            result *= i;
+        }
+        alert("The result is " + result);
+    }
+</script>
+
+</html>
